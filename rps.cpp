@@ -6,6 +6,9 @@ using namespace std;
 string rps[] = {"Rock", "Paper", "Scissors"};
 string random_choice;
 string user_rsp;
+short int user_lives = 5;
+short int cpu_lives = 5;
+const short int case_conversion_num = 32;
 
 
 void select_rsp()
@@ -33,13 +36,27 @@ void select_rsp()
 
 }
 
+void random_choice_rps() {
+    srand(time(0));
+    const int rand_index = rand() % 3;
+    random_choice = rps[rand_index];
+    for (int i = 0; i < random_choice.length(); i++) {
+        if (random_choice[i] >= 'a') {
+            random_choice[i] -= case_conversion_num;
+        }
+    }
+}
+
 void win_check()
 {
     while (true) {
         select_rsp();
+        random_choice_rps();
         if (user_rsp == random_choice) {
             cout << "Opponent's choice: " << random_choice << endl;
             cout << "Go again." << endl;
+            cout << "Lives: " << user_lives << endl;
+            cout << "Cpu lives: " << cpu_lives << endl;
         }
         else {
 
@@ -47,30 +64,36 @@ void win_check()
                 (user_rsp == "ROCK" && random_choice == "PAPER") ||
                 (user_rsp == "PAPER" && random_choice == "SCISSORS")) {
                 cout << "Opponent's choice: " << random_choice << endl;
-                cout << "You lose." << endl;
+                user_lives -= 1;
+                cout << "Lives: " << user_lives << endl;
+                cout << "Cpu lives: " << cpu_lives << endl;
+                if (user_lives == 0) {
+                    cout << "You lose." << endl;
+                    break;
+                }
+                }
 
-                break;
+            else {
+                cout << "Opponent's choice: " << random_choice << endl;
+                cpu_lives -= 1;
+                cout << "Lives: " << user_lives << endl;
+                cout << "Cpu lives: " << cpu_lives << endl;
+                if (cpu_lives == 0) {
+                    cout << "You win." << endl;
+                    break;
+                }
             }
-            cout << "Opponent's choice: " << random_choice << endl;
-            cout << "You win." << endl;
-            break;
         }
     }
 
 }
 
-void random_choice_rps() {
-    srand(time(0));
-    const int rand_index = rand() % 3;
-    random_choice = rps[rand_index];
-    transform(random_choice.begin(), random_choice.end(), random_choice.begin(), ::toupper);
-}
 
 
 int main()
 {
-    random_choice_rps();
-    cout << random_choice << endl;
+    cout << "Lives: " << user_lives << endl;
+    cout << "Cpu lives: " << cpu_lives << endl;
     win_check();
     return 0;
 }
